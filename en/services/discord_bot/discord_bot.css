@@ -25,3 +25,14 @@ div#page {
 div#footer {
     padding: 5px 3px 5px 3px !important;
 }
+div#footer-content > div#click-output {
+    bottom: 50;
+    position: relative;
+    height: 20px;
+    width: 40px;
+    background-color: rgba(43, 40, 40, 0.719);
+}
+div#footer-content > div#click-output {
+    font-size: 15px;
+    color: white;
+}

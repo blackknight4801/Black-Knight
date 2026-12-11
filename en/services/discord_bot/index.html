@@ -7,6 +7,8 @@
     <link rel="icon" href="../../../images/Black-Knight/Black_Knight.png" type="image/x-icon">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
 </head>
 <body id="done">
     <div id="page">
@@ -47,12 +49,24 @@
     </div>
     <div id="footer">
         <p>Press to interact:</p>
-        <div id="footer-content"><img src="../../../images/icons/discord.png" alt="Discord: black_knight4801" class="discord" title="black_knight4801" onclick="try {
+        <div id="footer-content">
+            <div id="click_output"></div>
+            <img src="../../../images/icons/discord.png" alt="Discord: black_knight4801" class="discord" title="black_knight4801" id="discord-icon" onclick="try {
             navigator.clipboard.writeText('black_knight4801')
         } finally {
             console.log('Copied username to clipboard.')
             window.alert('Discord username was copied to your clipboard.\nUse it to add me as a friend (use \'black_knight4801\' if the action was unsuccessful.)')
         }" draggable="false"></div>
     </div>
+    <script type="py">
+        from pyscript import when, display
+        from time import sleep
+
+        @when("click", "discor-icon")
+        def handler():
+            display(HTML("<p class='discord-click-output'>Username copied!</p>"), target="#click_output", append=False)
+            sleep(5)
+            display("", target="#click_output", append=False)
+    </script>
 </body>
 </html>
